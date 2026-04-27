@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Anton Paguio - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #008b9a;
+            --primary-dark: #006d7a;
+            --text-dark: #333333;
+            --text-gray: #666666;
+            --bg-white: #ffffff;
+            --bg-light: #f5f5f5;
+            --border: #dddddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--bg-light);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-dark);
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            touch-action: manipulation;
+            min-height: 44px;
+        }
+
+        .nav-btn:hover, .nav-btn:active, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--bg-light);
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            word-wrap: break-word;
+        }
+
+        .hero h1 .name {
+            color: var(--primary);
+            display: inline;
+        }
+
+        .hero p {
+            font-size: clamp(0.9rem, 3vw, 1.1rem);
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            padding: 0 10px;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 90%;
+        }
+
+        /* About Section */
+        .about-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .about-left h2, .about-right h2 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .about-left p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .about-center {
+            text-align: center;
+            order: -1;
+        }
+
+        .about-center img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--text-dark);
+            min-width: 80px;
+        }
+
+        .info-value {
+            color: var(--text-gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            width: 48px;
+            height: 48px;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: var(--primary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            touch-action: manipulation;
+        }
+
+        .social-btn:hover, .social-btn:active {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Projects */
+        .projects-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .projects-section.active {
+            display: block;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: clamp(1.3rem, 4vw, 1.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .project-text {
+            border-bottom: 1px solid var(--border);
+            padding: 25px 0;
+        }
+
+        .project-text:last-child {
+            border-bottom: none;
+        }
+
+        .project-text h3 {
+            color: var(--text-dark);
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .project-text p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Contact */
+        .contact-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .contact-section.active {
+            display: block;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .contact-info > p {
+            color: var(--text-gray);
+            margin-bottom: 25px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            padding: 0 10px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-detail div h4 {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .contact-detail div p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin: 0;
+            word-break: break-word;
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 25px 20px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 16px; /* Prevents zoom on iOS */
+            color: var(--text-dark);
+            background: white;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 139, 154, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            touch-action: manipulation;
+            min-height: 48px;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .submit-btn:hover, .submit-btn:active {
+            background: var(--primary-dark);
+        }
+
+        footer {
+            background: var(--bg-light);
+            text-align: center;
+            padding: 25px 20px;
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+            z-index: 2000;
+            max-width: 90%;
+            text-align: center;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .toast.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translate(-50%, 20px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+
+        /* Tablet and up */
+        @media (min-width: 768px) {
+            .nav-container {
+                gap: 15px;
+                padding: 0 20px;
+            }
+
+            .nav-btn {
+                padding: 10px 28px;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                padding: 60px 20px 40px;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 40px;
+                padding: 60px 20px;
+            }
+
+            .about-left h2, .about-right h2 {
+                text-align: left;
+            }
+
+            .about-left p {
+                text-align: left;
+            }
+
+            .about-center {
+                order: 0;
+            }
+
+            .about-center img {
+                max-width: 280px;
+            }
+
+            .info-row {
+                justify-content: flex-start;
+            }
+
+            .social-links {
+                justify-content: flex-start;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 50px;
+            }
+
+            .contact-info h3 {
+                text-align: left;
+            }
+
+            .contact-info > p {
+                text-align: left;
+            }
+
+            .contact-detail {
+                padding: 0;
+            }
+
+            .contact-form {
+                padding: 35px;
+            }
+
+            .toast {
+                left: auto;
+                right: 30px;
+                bottom: 30px;
+                transform: none;
+                max-width: 400px;
+            }
+
+            .toast.show {
+                animation: slideIn 0.3s ease;
+            }
+
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 900px) {
+            .about-section {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-center {
+                grid-column: 1 / -1;
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <button class="nav-btn active" data-section="home" onclick="showSection('home')">Home</button>
+            <button class="nav-btn" data-section="about" onclick="showSection('about')">About</button>
+            <button class="nav-btn" data-section="projects" onclick="showSection('projects')">Projects</button>
+            <button class="nav-btn" data-section="contact" onclick="showSection('contact')">Contact</button>
+        </div>
+    </nav>
+
+    <!-- Home -->
+    <div id="home-section">
+        <div class="hero">
+            <h1>Hi! I'm <span class="name">Anton St. Paguio</span></h1>
+            <p>IT Student focused on technology and creativity.</p>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <div class="about-section" id="about-section">
+            <div class="about-left">
+                <h2>Welcome</h2>
+                <p>Hello! My name is Anton Paguio and I'm a professional flower money, faux wire artificial, and satin bouquet maker. I create beautiful and elegant bouquets and user-friendly websites and applications. Feel free to browse my creations or order your bouquet soon.</p>
+            </div>
+            <div class="about-center">
+                <img src="anton.jpeg" alt="Anton Paguio profile photo">
+            </div>
+            <div class="about-right">
+                <h2>Basic Information</h2>
+                <div class="info-row">
+                    <span class="info-label">Name:</span>
+                    <span class="info-value">Anton Paguio</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Section:</span>
+                    <span class="info-value">BSIT1-SOUTH3</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">School:</span>
+                    <span class="info-value">Phinma AU</span>
+                </div>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="projects-section" id="projects-section">
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="project-text">
+            <h3>Basic Grading System</h3>
+            <p>A Grading System built with Python that computes and manages student grades. It accepts input scores for different subjects or assessments, calculates the total score, average grade, and determines the corresponding grade or remarks automatically.</p>
+        </div>
+
+        <div class="project-text">
+            <h3>Basic HTML Webpage</h3>
+            <p>A simple webpage created using HyperText Markup Language that forms the basic structure of any website. It includes standard elements such as headings, paragraphs, input fields, buttons, and layout containers. With added styling, it creates a clean and responsive interface, serving as the foundation for building websites, forms, and other web-based projects.</p>
+        </div>
+
+        <div class="project-text">
+            <h3>Basic Java Program</h3>
+            <p>A simple Java program that demonstrates the fundamental concepts of the Java programming language. It includes basic output display, variable declaration, data types, and simple arithmetic operations. This program serves as a starting point for understanding how to write, compile, and run code in Java, and can be used as a base for developing more complex applications.</p>
+        </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-section" id="contact-section">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p>Feel free to reach out to me through any of the following channels.</p>
+
+                <div class="contact-detail">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>antonpaguio@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>0906-890-4753</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Brgy. Macarse, Zaragoza, Nueva Ecija</p>
+                    </div>
+                </div>
+
+                <div class="social-links" style="margin-top: 25px;">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Anton Paguio. This is my web project.</p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        function showSection(section) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.section === section) {
+                    btn.classList.add('active');
+                }
+            });
+
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('projects-section').classList.remove('active');
+            document.getElementById('contact-section').classList.remove('active');
+
+            if (section === 'home') {
+                document.getElementById('home-section').style.display = 'block';
+            } else if (section === 'about') {
+                document.getElementById('home-section').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('about-section').scrollIntoView({ behavior: 'smooth' });
+                }, 50);
+            } else if (section === 'projects') {
+                document.getElementById('projects-section').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (section === 'contact') {
+                document.getElementById('contact-section').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalHTML = btn.innerHTML;
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+                btn.style.background = '#10b981';
+                showToast('Thank you! Your message has been sent successfully.');
+                document.getElementById('contactForm').reset();
+
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                }, 2500);
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>
